@@ -11,7 +11,7 @@ Sticky is a note-taking app for the Linux desktop that simulates traditional "st
 ### Download the source code and enter the source directory
 ```
 # Clone this repo:
-git clone https://github.com/collinss/sticky.git
+git clone https://github.com/jdalbey/sticky.git
 
 # Enter the folder:
 cd sticky
@@ -19,7 +19,8 @@ cd sticky
 ### Mint, Debian, Ubuntu and derivatives:
 ```
 # Try to build. If this fails, it's probably due to missing dependencies.
-# Take note of these packages, install them using apt-get:
+# Take note of these packages, install them using apt-get
+#dpkg-buildpackage creates debian/sticky/ as a staging area: it copies the source in, puts #the version number in place of __DEB_VERSION__, and packs that folder into the .deb.
 dpkg-buildpackage --no-sign
 
 # Once that succeeds, install:
@@ -40,20 +41,43 @@ sudo cp etc/xdg/autostart/sticky.desktop /etc/xdg/autostart/
 sudo cp data/sticky.desktop.in /usr/share/applications/sticky.desktop
 sed -i 's|@bindir@|/usr/bin|' data/org.x.sticky.service.in
 sudo cp data/org.x.sticky.service.in /usr/share/dbus-1/services/org.x.sticky.service
+sudo glib-compile-schemas /usr/share/glib-2.0/schemas
 ```
 > [!NOTE]
 > This method doesn't install translations, so Sticky may not get translated if you install it this way.
 
 #### runtime deps
 - gir1.2-glib-2.0
-- gir1.2-gtk-3.0 (>= 3.20.0)
-- gir1.2-xapp-1.0 (>= 1.6.0)
+- gir1.2-gtk-3.0 (>= 3.22.0)
+- gir1.2-xapp-1.0 (>= 2.2.0)
 - gir1.2-gspell-1
 - python3
 - python3-gi
 - python3-xapp (>= 1.6.0)
 
+Tip: `sudo apt build-dep ./ run` inside the project folder installs every build dependency at once.
+
+## Hacking on the source
+
+For developers, a script is provided to run the application from source folder instead of needing to install it to the system.  See `./dev-run.sh`
+
+You may want to install your forked version instead of Mint's version.  Do this on all your machines.
+
+  1. Install your own build (see above)
+  `sudo dpkg -i sticky_1.35+jd1_all.deb`
+
+  2. Freeze it
+  `sudo apt-mark hold sticky`
+
+3. Check what's held
+     `apt-mark showhold`
+
+4. Undo it later if a future Mint release needs a newer sticky. Running unhold first fixes that.
+
+     `sudo apt-mark unhold sticky`
+
 ## Controlling Sticky via DBUS
+
 Sticky offers the following dbus methods and signals:
 - 'ShowNotes' (method): toggles visibility and focus of the notes on the screen
 - 'NewNote' (method): creates a new note containing the provided text

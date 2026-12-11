@@ -1,3 +1,13 @@
+sticky (1.35+jd1) adrien; urgency=medium
+
+  * Detect external changes to the notes file (e.g. from a sync service)
+    and offer to reload; optionally reload automatically
+    (new setting: auto-reload-external-changes).
+  * Warn before saving over a notes file that changed on disk,
+    with an option to back it up first.
+
+ -- jdalbey <jdalbey@users.noreply.github.com>  Thu, 10 Dec 2026 19:20:27 -0800
+
 sticky (1.35) adrien; urgency=medium
 
   * l10n: Update translations
